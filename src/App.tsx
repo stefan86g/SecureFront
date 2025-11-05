@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { register, login } from './services/auth';
 import { sendMessage, subscribeMessages } from './services/messages';
-import './App.css';
 
 export default function App() {
   const [username, setUsername] = useState('');
@@ -44,46 +43,26 @@ export default function App() {
     setMessage('');
   };
 
-return (
-  <div className="app-container">
-    {!isLoggedIn ? (
-      <div className="auth-container">
-        <h2>Register / Login</h2>
-        <input 
-          className="auth-input"
-          placeholder="Username" 
-          value={username} 
-          onChange={e => setUsername(e.target.value)} 
-        />
-        <input 
-          className="auth-input"
-          type="password" 
-          placeholder="Password" 
-          value={password} 
-          onChange={e => setPassword(e.target.value)} 
-        />
-        <button className="auth-button" onClick={handleRegister}>Register</button>
-        <button className="auth-button" onClick={handleLogin}>Login</button>
-      </div>
-    ) : (
-      <div className="chat-container">
-        <h2>Chat</h2>
-        <div className="messages-box">
-          {messages.map((m, i) => (
-            <div key={i} className="message">
-              <b>{m.sender}:</b> {m.text}
-            </div>
-          ))}
+  return (
+    <div style={{ padding: 20 }}>
+      {!isLoggedIn ? (
+        <div>
+          <h2>Register / Login</h2>
+          <input placeholder="Username" value={username} onChange={e=>setUsername(e.target.value)} />
+          <input type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} />
+          <button onClick={handleRegister}>Register</button>
+          <button onClick={handleLogin}>Login</button>
         </div>
-        <input 
-          className="chat-input"
-          value={message} 
-          onChange={e => setMessage(e.target.value)} 
-          placeholder="Type a message" 
-        />
-        <button className="chat-button" onClick={handleSend}>Send</button>
-      </div>
-    )}
-  </div>
-);
+      ) : (
+        <div>
+          <h2>Chat</h2>
+          <div style={{border:'1px solid #ccc', height:300, overflowY:'auto', padding:10}}>
+            {messages.map((m,i)=><div key={i}><b>{m.sender}:</b> {m.text}</div>)}
+          </div>
+          <input value={message} onChange={e=>setMessage(e.target.value)} placeholder="Type a message" />
+          <button onClick={handleSend}>Send</button>
+        </div>
+      )}
+    </div>
+  );
 }
